@@ -1,6 +1,7 @@
 # Dependencies and generated output
 node_modules/
 dist/
+dist-pages/
 coverage/
 test-results/
 playwright-report/
@@ -16,7 +17,7 @@ artifacts/
 *.key
 
 # Runtime data (accounts, sessions and orders)
-data/
+/data/
 *.sqlite
 *.sqlite-*
 *.db

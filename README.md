@@ -1,6 +1,26 @@
 # Aroma & Tempo · empresa fictícia
 
+[Abrir a demonstração no navegador](https://anavirnalopesdesouza.github.io/Cafeteira/)
+
 Demonstração de cafeteria com React, Vite, API Node/Express e SQLite. Nome empresarial, CNPJ inválido, endereço, produtos, áreas de entrega, preços e taxas são fictícios. **Não há vendas, cobranças, entregas ou emissão fiscal reais. Use somente dados fictícios.**
+
+## Demonstração no GitHub Pages
+
+A versão publicada funciona diretamente no navegador: catálogo, busca, filtros, favoritos, personalizações, cadastro e login de teste, sacola, cupons, delivery, pagamentos simulados, acompanhamento, cancelamento, fidelidade, painel, exportação de dados e recuperação de senha pela caixa de e-mail simulada.
+
+Os dados ficam no `localStorage` deste site e a sessão no `sessionStorage`. Cada navegador tem sua própria demonstração; não existe conta compartilhada entre dispositivos nem acesso a dados de outros visitantes. Use somente dados e senhas de teste. Limpar os dados do site reinicia a demonstração. O painel usa a chave pública `aroma-demo-admin-local-2026` e mostra apenas os dados deste navegador. As solicitações de atendimento também ficam apenas no navegador; não são recebidas por uma equipe.
+
+No Pages, Delivery usa `?page=delivery` para permitir abrir links e atualizar a página sem erro de rota. Imagens, scripts e links respeitam a pasta do repositório. Não há API, SQLite, envio de e-mail, cobrança ou envio automático de WhatsApp nessa versão. O funcionamento local com Node e SQLite continua disponível com os comandos abaixo.
+
+Para conferir a versão do Pages localmente:
+
+```sh
+npm ci
+npm run build:pages
+node scripts/preview-pages.mjs
+```
+
+Abra http://127.0.0.1:4173/Cafeteira/. Para validar essa versão no Chrome, execute `npm run test:pages`.
 
 ## Executar
 
@@ -102,7 +122,9 @@ O projeto foi preparado com a branch `main` e um commit inicial. Para registrar 
 
 O workflow em `.github/workflows/ci.yml` instala as dependências com `npm ci` e executa testes, renderização, build e testes de navegador a cada push ou pull request. Ele usa um banco de demonstração separado.
 
-Publicar o repositório disponibiliza o código. O sistema completo precisa de um servidor Node com armazenamento persistente para SQLite; GitHub Pages serve apenas arquivos estáticos e não executa esta API. Este projeto continua sendo uma demonstração com pagamentos simulados.
+O workflow `.github/workflows/pages.yml` publica a demonstração estática a cada push na `main`, após os testes. Em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions**. O build define `VITE_BROWSER_DEMO=true` e a pasta do repositório em `VITE_BASE_PATH`; o conteúdo de `dist-pages/` é publicado. Esses parâmetros são públicos e não recebem credenciais. Para outro nome de repositório, o workflow adapta a pasta automaticamente; atualize também o link da demonstração neste README.
+
+GitHub Pages não executa a API Node. Para usar contas e pedidos centralizados com SQLite, execute a versão com servidor, que exige armazenamento persistente. Ambas as versões mantêm pagamentos e entregas simulados. Consulte a [documentação dos workflows do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 Nenhuma licença de distribuição foi definida. Antes de escolher uma, confira também as permissões das imagens e demais materiais de terceiros descritos neste README.
 

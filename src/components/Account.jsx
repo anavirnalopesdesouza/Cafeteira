@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { basePath } from '../paths.js';
 import { api, downloadJSON } from '../api.js';
 import { business } from '../data/business.js';
 import { useLegal } from './LegalReader.jsx';
@@ -32,6 +33,6 @@ export default function Account({shop}) {
     {!shop.user&&!resetToken&&<button className="back-button" onClick={()=>{setMode(mode==='forgot'?'login':'forgot');setError('');setMessage('')}}>{mode==='forgot'?'Voltar para entrar':'Esqueci minha senha'}</button>}
     {shop.user&&!resetToken&&<div className="account-actions"><button className="filter-btn" onClick={async()=>{try{await api('/auth/logout',{method:'POST'});await shop.refresh();setMessage('Você saiu da conta.')}catch(e){setError(e.message)}}}>Sair da conta</button><button className="filter-btn" onClick={async()=>{try{downloadJSON(await api('/me/export'),'meus-dados-aroma.json')}catch(e){setError(e.message)}}}>Exportar meus dados</button></div>}
     {shop.user&&<details><summary>Atendimento e privacidade</summary><form className="stack-form" onSubmit={async e=>{e.preventDefault();setError('');setMessage('');try{const data=new FormData(e.currentTarget);const r=await api('/me/requests',{method:'POST',body:{kind:requestKind,message:data.get('message')}});setMessage(`${r.message} Protocolo: ${r.id.slice(0,8)}`);e.target.reset()}catch(err){setError(err.message)}}}><label>Assunto<select aria-label="Assunto" value={requestKind} onChange={e=>setRequestKind(e.target.value)}><option value="support">Atendimento</option><option value="privacy">Privacidade e correção</option><option value="deletion">Solicitar exclusão de dados</option><option value="cancellation">Cancelamento e reembolso</option></select></label><label>Mensagem<textarea name="message" maxLength={1000} required/></label><button className="add-button">Registrar solicitação</button></form></details>}
-    {mode==='forgot'&&<a className="text-link" href="/#company">Abrir painel e caixa de e-mail simulada →</a>}{message&&<p role="status" className="form-message">{message}</p>}{error&&<p role="alert" className="form-error">{error}</p>}</div>
+    {mode==='forgot'&&<a className="text-link" href={`${basePath}#company`}>Abrir painel e caixa de e-mail simulada →</a>}{message&&<p role="status" className="form-message">{message}</p>}{error&&<p role="alert" className="form-error">{error}</p>}</div>
   </section>;
 }

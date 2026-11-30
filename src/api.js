@@ -1,4 +1,10 @@
+import { browserDemo } from './paths.js';
+
 export async function api(path, { method = 'GET', body, headers = {} } = {}) {
+  if (browserDemo) {
+    const { demoApi } = await import('./demoApi.js');
+    return demoApi(path, { method, body, headers });
+  }
   let response;
   try {
     response = await fetch(`/api${path}`, { method, credentials: 'same-origin', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined });
