@@ -1,6 +1,7 @@
 export const business = {
   name: 'Aroma & Tempo', legalName: 'Aroma & Tempo Cafeteria Demonstrativa Ltda.',
   cnpj: '00.000.000/0000-00',
+  phone: '(00) 00000-0000',
   address: 'Rua dos Aromas, 123 · Bairro Jardim Café · Fortaleza, CE',
   hours: 'Segunda a sábado, 9h às 19h', demo: true,
   deliveryHours: 'Segunda a sábado, 9h às 18h30',
