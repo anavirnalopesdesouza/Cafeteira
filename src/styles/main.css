@@ -61,14 +61,12 @@
         }
         .brand { display: inline-flex; align-items: center; gap: 11px; width: fit-content; }
         .brand-mark {
-            display: grid;
-            width: 38px;
+            display: block;
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
             aspect-ratio: 1;
-            place-items: center;
-            border-radius: 50%;
-            background: var(--sand);
-            color: var(--ink);
-            font-size: 16px;
+            object-fit: contain;
         }
         .brand-name { font-family: var(--serif); font-size: 22px; line-height: 1; }
         .brand-name span { display: block; margin-top: 6px; font: 700 8px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
@@ -349,7 +347,7 @@
             .topline { justify-content: center; padding-inline: 12px; font-size: 9px; }
             .topline .topline-hours { display: none; }
             .brand-name { font-size: 20px; }
-            .brand-mark { width: 34px; }
+            .brand-mark { width: 44px; height: 44px; }
             .nav-wrap { gap: 8px; }
             .cart-trigger { width: 42px; padding: 0; }
             .cart-trigger .cart-label { display: none; }

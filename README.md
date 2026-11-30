@@ -57,7 +57,7 @@ Após o build, `npm start` também serve os arquivos de produção em http://127
 7. Em Meus pedidos, avance preparo → pronto → entrega (se aplicável) → concluído. Esses controles são exclusivos da demonstração. Pedidos pagos e concluídos geram selos.
 8. A cada 5 pedidos pagos e concluídos, o cliente recebe um coado de brinde no pedido seguinte. O benefício é reservado ao criar o pedido e devolvido no cancelamento. Não há sorteio nem conversão em dinheiro.
 9. Antes do preparo, cancele: o estoque é devolvido e eventual reembolso é fictício. Após o início, use Atendimento e privacidade para registrar uma solicitação.
-10. Baixe o comprovante JSON (não fiscal), exporte dados da conta e consulte o histórico no servidor. O link do WhatsApp usa **+55 85 98206-6048**, abre uma mensagem demonstrativa e exige que o usuário a envie; o código nunca envia mensagens automaticamente.
+10. Baixe o comprovante JSON (não fiscal), exporte dados da conta e consulte o histórico no servidor. O atendimento pode ser acessado pela seção Atendimento e pelas solicitações na conta. Nenhum telefone pessoal é divulgado.
 
 Pedidos Mercado Pago não pagos reservam estoque por 30 minutos. A expiração é aplicada nas consultas e na criação de pedidos; uma operação real precisaria também de processamento agendado. Personalizados acrescentam 3 dias úteis aos prazos fictícios. As zonas são selecionadas manualmente; não há validação de geolocalização/CEP.
 

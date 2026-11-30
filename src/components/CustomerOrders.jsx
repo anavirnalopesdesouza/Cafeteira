@@ -2,13 +2,8 @@ import { useEffect, useState } from 'react';
 import OrderTimeline from './OrderTimeline.jsx';
 import { api, downloadJSON } from '../api.js';
 import { money } from '../data/products.js';
-import { business } from '../data/business.js';
 
 export const statuses={awaiting_payment:'Aguardando pagamento',received:'Recebido',preparing:'Em preparo',ready:'Pronto',out_for_delivery:'Saiu para entrega',completed:'Concluído',cancelled:'Cancelado',refunded:'Reembolsado (simulado)',expired:'Reserva expirada'};
-export function orderWhatsApp(order){
-  const lines=[`Olá! Gostaria de conversar sobre o pedido #${order.id.slice(0,8)}.`,...order.items.map(p=>`${p.quantity} x ${p.name}${p.customization?` (${p.customization})`:''}`),`Total: ${money(order.totalCents/100)}`,'Esta mensagem é apenas uma demonstração, sem solicitação de preparo ou cobrança.'];
-  return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
-}
 export default function CustomerOrders({shop}){
   useEffect(()=>{if(!shop.user)return;const timer=setInterval(()=>{if(document.visibilityState==='visible')shop.refresh()},30000);return()=>clearInterval(timer)},[shop.user?.id,shop.refresh]);
   const [error,setError]=useState(''),[busy,setBusy]=useState('');
@@ -19,7 +14,7 @@ export default function CustomerOrders({shop}){
     {order.status==='awaiting_payment'&&<><button className="button-primary checkout-button" disabled={Boolean(busy)} onClick={()=>act(order,'demo-payment',{result:'approved'})}>Simular pagamento aprovado</button><button className="back-button" disabled={Boolean(busy)} onClick={()=>act(order,'demo-payment',{result:'rejected'})}>Simular recusa</button></>}
     {next&&<button className="add-button demo-progress" disabled={Boolean(busy)} onClick={()=>act(order,'demo-progress',{status:next,confirmPayment:true})}>Simular: {statuses[next]} →</button>}
     {['awaiting_payment','received'].includes(order.status)&&<button className="back-button" disabled={Boolean(busy)} onClick={()=>act(order,'cancel')}>Cancelar pedido</button>}
-    <button className="add-button receipt-button" onClick={()=>downloadJSON(order,`pedido-demo-${order.id.slice(0,8)}.json`)}>Baixar resumo do pedido ↓</button><a className="text-link" href={orderWhatsApp(order)} target="_blank" rel="noreferrer">Falar no WhatsApp ↗</a>
+    <button className="add-button receipt-button" onClick={()=>downloadJSON(order,`pedido-demo-${order.id.slice(0,8)}.json`)}>Baixar resumo do pedido ↓</button><a className="text-link" href="#support">Falar com atendimento</a>
     </article>;
   })}</div>}{error&&<p className="form-error" role="alert">{error}</p>}</section>;
 }

@@ -5,7 +5,8 @@ test('delivery tab carries neighborhood into checkout and service links work',as
   await expect(page.locator('#hours')).toContainText('9h às 19h');
   await expect(page.locator('#hours')).toContainText('9h às 18h30');
   await expect(page.locator('#offers')).toContainText('Promoções em destaque');
-  await expect(page.locator('.support-float')).toHaveAttribute('href',/^https:\/\/wa\.me\/5585982066048/);
+  await expect(page.locator('.support-float')).toHaveAttribute('href','#support');
+  await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
   await page.getByRole('navigation').getByRole('link',{name:'Delivery',exact:true}).click();
   await expect(page).toHaveURL(/\/delivery$/);
   await expect(page.locator('.hero')).toHaveCount(0);

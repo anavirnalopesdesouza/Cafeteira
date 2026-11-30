@@ -78,7 +78,7 @@ test('delivery, first purchase coupon, Mercado Pago simulation and fulfillment',
   await expect(page.locator('.loyalty-box')).toContainText('1 pedido concluído');
   const download=page.waitForEvent('download');await order.getByRole('button',{name:'Baixar resumo do pedido'}).click();
   expect((await download).suggestedFilename()).toMatch(/^pedido-demo-.+\.json$/);
-  await expect(order.getByRole('link',{name:'Falar no WhatsApp'})).toHaveAttribute('href',/^https:\/\/wa\.me\/5585982066048\?text=/);
+  await expect(order.getByRole('link',{name:'Falar com atendimento'})).toHaveAttribute('href','#support');
   await page.reload();await expect(page.locator('#orders .history-card .status-pill')).toHaveText('Concluído');
 });
 
